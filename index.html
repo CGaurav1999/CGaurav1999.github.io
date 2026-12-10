@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gaurav Kumar — Backend Software Engineer</title>
+<meta name="description" content="Gaurav Kumar — Backend Software Engineer specializing in Java, Spring Boot, Kafka and distributed systems. 4 years building high-throughput services at Infosys (American Express) and Lowe's India.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="noise"></div>
+<div class="glow" id="cursorGlow"></div>
+
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#top" class="nav-logo">GK<span>.</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about" class="nav-link">About</a></li>
+      <li><a href="#experience" class="nav-link">Experience</a></li>
+      <li><a href="#work" class="nav-link">Case Studies</a></li>
+      <li><a href="#skills" class="nav-link">Skills</a></li>
+      <li><a href="#achievements" class="nav-link">Achievements</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+    <a href="assets/Gaurav_Kumar_Resume.pdf" class="btn btn-small" download>Résumé</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow reveal">
+        <span class="status-dot"></span>
+        Open to SDE-3 / Senior Software Engineer roles
+      </p>
+      <h1 class="hero-title reveal">
+        Gaurav Kumar
+      </h1>
+      <h2 class="hero-sub reveal">
+        I build backend systems that don't fall over<br class="br-desktop"> at scale.
+      </h2>
+      <p class="hero-desc reveal">
+        4 years designing and shipping high-throughput, event-driven services in
+        <strong>Java</strong> and <strong>Spring Boot</strong> — the kind that index millions of
+        search events, archive 200M+ documents a day, and keep p99 latency low when traffic spikes.
+        Currently at <strong>Lowe's India</strong>; previously built notification infrastructure for
+        <strong>American Express</strong> via Infosys.
+      </p>
+      <div class="hero-actions reveal">
+        <a href="#work" class="btn btn-primary">See case studies</a>
+        <a href="#contact" class="btn btn-ghost">Get in touch</a>
+      </div>
+      <div class="hero-meta reveal">
+        <span>📍 Bengaluru, India</span>
+        <span class="dot-sep">•</span>
+        <span>🕐 4 yrs backend experience</span>
+        <span class="dot-sep">•</span>
+        <span>🧩 Java · Spring Boot · Kafka</span>
+      </div>
+    </div>
+    <div class="scroll-cue reveal"><span></span>scroll</div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section">
+    <div class="section-inner">
+      <p class="section-kicker reveal">01 — About</p>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>
+            I'm a backend engineer who likes systems that are honest about their failure modes.
+            Over the last four years I've worked mostly on the unglamorous but critical parts of
+            production software — notification pipelines, archival systems, caching layers,
+            search indexing — the kind of infrastructure that has to be correct at 3am, not just
+            on launch day.
+          </p>
+          <p>
+            I started at <strong>Infosys</strong> as a Specialist Programmer embedded with the
+            <strong>American Express</strong> account, where I helped build a self-service
+            notification template platform and a tracking system that archives over 200 million
+            documents daily. I now work at <strong>Lowe's India</strong> on the Merchandising Hub,
+            where I've been rebuilding how data gets ingested, cached and searched.
+          </p>
+          <p>
+            Outside of day-to-day feature work, I spend time on data structures &amp; algorithms
+            (300+ problems each on LeetCode and GeeksforGeeks) and on using AI-assisted tooling
+            responsibly to move faster without cutting corners on tests or reviews.
+          </p>
+        </div>
+        <div class="about-stats reveal">
+          <div class="stat-card">
+            <p class="stat-num" data-count="80">0</p>
+            <p class="stat-label">% faster API response<br>via Redis cache-first reads</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-num" data-count="200">0</p>
+            <p class="stat-label">million+ documents<br>archived daily</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-num" data-count="40">0</p>
+            <p class="stat-label">% faster HTML generation<br>via template pre-assembly</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-num" data-count="4">0</p>
+            <p class="stat-label">years shipping backend<br>systems in production</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" class="section section-alt">
+    <div class="section-inner">
+      <p class="section-kicker reveal">02 — Experience</p>
+      <h2 class="section-title reveal">Where I've worked</h2>
+
+      <div class="timeline">
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-head">
+              <h3>Software Engineer</h3>
+              <span class="timeline-date">Nov 2025 — Present</span>
+            </div>
+            <p class="timeline-org">Lowe's India · Merchandising Hub · Bengaluru</p>
+            <ul class="timeline-list">
+              <li>Engineered Kafka-based data ingestion pipelines to stream and index high-volume data into Elasticsearch for real-time search and analytics.</li>
+              <li>Integrated multiple backend REST APIs into existing services while preserving backward compatibility.</li>
+              <li>Designed Redis caching from scratch for frequently accessed APIs, cutting database load and improving response time by <strong>80%</strong>.</li>
+              <li>Adopted AI-assisted development tooling for API development, debugging and unit-test generation.</li>
+            </ul>
+            <div class="tag-row">
+              <span class="tag">Kafka</span><span class="tag">Elasticsearch</span><span class="tag">Redis</span><span class="tag">Spring Boot</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-head">
+              <h3>Specialist Programmer — SDE-1 Backend Developer</h3>
+              <span class="timeline-date">Aug 2022 — Nov 2025</span>
+            </div>
+            <p class="timeline-org">Infosys Ltd. · Client: American Express · Bengaluru</p>
+            <ul class="timeline-list">
+              <li><strong>Firefly</strong> — built a self-service, dynamic notification template management platform from scratch in Java &amp; Spring Boot.</li>
+              <li>Improved HTML generation speed by <strong>40%</strong> by pre-storing assembled templates and injecting runtime values at render time.</li>
+              <li>Enabled template reuse across email, SMS, letters and push notifications; automated template PRs via the GitHub API.</li>
+              <li><strong>Communication Tracking &amp; Archival System</strong> — tracked the full lifecycle of notifications (validation → identification → enrichment → assembly → dispatch) across distributed services.</li>
+              <li>Built microservices archiving <strong>200M+ documents/day</strong> with encryption of PII and account data, using Kafka for async, consistent state transitions.</li>
+            </ul>
+            <div class="tag-row">
+              <span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">Kafka</span><span class="tag">Microservices</span><span class="tag">Security &amp; PII</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASE STUDIES -->
+  <section id="work" class="section">
+    <div class="section-inner">
+      <p class="section-kicker reveal">03 — Case Studies</p>
+      <h2 class="section-title reveal">Selected engineering work</h2>
+      <p class="section-desc reveal">A closer look at three systems I designed and shipped — the problem, the approach, and the measurable outcome.</p>
+
+      <div class="work-grid">
+        <article class="work-card reveal">
+          <div class="work-card-top">
+            <span class="work-index">01</span>
+            <h3>Cache-first Merchandising APIs</h3>
+          </div>
+          <p class="work-problem"><strong>Problem:</strong> High-traffic merchandising APIs were hitting the database on every read, driving up latency and DB load as catalog size grew.</p>
+          <p class="work-approach"><strong>Approach:</strong> Designed a Redis caching layer from the ground up with cache-first read logic, sensible TTLs and invalidation on write, layered alongside new Kafka-driven ingestion into Elasticsearch for search.</p>
+          <p class="work-impact"><strong>Impact:</strong> <span class="impact-badge">80% faster API response time</span>, materially lower database load during peak traffic.</p>
+        </article>
+
+        <article class="work-card reveal">
+          <div class="work-card-top">
+            <span class="work-index">02</span>
+            <h3>Firefly — Notification Template Platform</h3>
+          </div>
+          <p class="work-problem"><strong>Problem:</strong> Every new customer notification (email, SMS, letter, push) required engineering time to hand-build templates, slowing releases for American Express's notification teams.</p>
+          <p class="work-approach"><strong>Approach:</strong> Built a self-service Spring Boot microservice letting non-engineers assemble and manage templates; pre-stored assembled HTML and injected only runtime values at render time instead of rebuilding from scratch, and automated template promotion via GitHub PR generation.</p>
+          <p class="work-impact"><strong>Impact:</strong> <span class="impact-badge">40% faster HTML generation</span>, reusable templates across four channels, less manual engineering intervention.</p>
+        </article>
+
+        <article class="work-card reveal">
+          <div class="work-card-top">
+            <span class="work-index">03</span>
+            <h3>Communication Tracking &amp; Archival</h3>
+          </div>
+          <p class="work-problem"><strong>Problem:</strong> American Express needed end-to-end visibility and durable, compliant archival for every notification sent across distributed services, at very high volume.</p>
+          <p class="work-approach"><strong>Approach:</strong> Built microservices tracking validation → identification → enrichment → assembly → dispatch, using Kafka for asynchronous event processing and consistent state transitions, with encryption for PII and account numbers in transit and at rest.</p>
+          <p class="work-impact"><strong>Impact:</strong> <span class="impact-badge">200M+ documents archived daily</span> with high throughput and no compromise on data security.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="section section-alt">
+    <div class="section-inner">
+      <p class="section-kicker reveal">04 — Skills</p>
+      <h2 class="section-title reveal">Toolbox</h2>
+
+      <div class="skills-grid">
+        <div class="skill-group reveal">
+          <h3>Languages &amp; Core</h3>
+          <div class="tag-row">
+            <span class="tag">Java</span><span class="tag">OOP</span><span class="tag">Data Structures</span><span class="tag">Algorithms</span><span class="tag">Multithreading</span><span class="tag">Concurrency</span>
+          </div>
+        </div>
+        <div class="skill-group reveal">
+          <h3>Frameworks &amp; Data</h3>
+          <div class="tag-row">
+            <span class="tag">Spring Boot</span><span class="tag">Spring REST</span><span class="tag">WebFlux</span><span class="tag">Hibernate</span><span class="tag">JPA</span><span class="tag">PostgreSQL</span><span class="tag">MongoDB</span>
+          </div>
+        </div>
+        <div class="skill-group reveal">
+          <h3>Systems &amp; Messaging</h3>
+          <div class="tag-row">
+            <span class="tag">Kafka</span><span class="tag">Redis</span><span class="tag">Elasticsearch</span><span class="tag">Microservices</span><span class="tag">Event-Driven Architecture</span><span class="tag">Distributed Systems</span><span class="tag">System Design</span>
+          </div>
+        </div>
+        <div class="skill-group reveal">
+          <h3>Practice &amp; Tooling</h3>
+          <div class="tag-row">
+            <span class="tag">AI-assisted Development</span><span class="tag">GitHub API Automation</span><span class="tag">Unit Testing</span><span class="tag">CI-friendly design</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+  <section id="achievements" class="section">
+    <div class="section-inner">
+      <p class="section-kicker reveal">05 — Achievements &amp; Certifications</p>
+      <h2 class="section-title reveal">Proof of the fundamentals</h2>
+
+      <div class="achieve-grid">
+        <a href="https://leetcode.com/" target="_blank" rel="noopener" class="achieve-card reveal">
+          <h3>300+ problems solved</h3>
+          <p>LeetCode — data structures &amp; algorithms</p>
+          <span class="achieve-link">View profile →</span>
+        </a>
+        <a href="https://www.geeksforgeeks.org/" target="_blank" rel="noopener" class="achieve-card reveal">
+          <h3>300+ problems solved</h3>
+          <p>GeeksforGeeks — data structures &amp; algorithms</p>
+          <span class="achieve-link">View profile →</span>
+        </a>
+        <div class="achieve-card reveal">
+          <h3>Hackathon Finalist</h3>
+          <p>Infosys Hackathon — built end-to-end backend APIs for a bidding web app.</p>
+        </div>
+      </div>
+
+      <div class="cert-row reveal">
+        <span class="tag tag-cert">✓ Java</span>
+        <span class="tag tag-cert">✓ SQL</span>
+        <span class="tag tag-cert">✓ Problem Solving</span>
+        <span class="tag tag-cert">✓ Microservices Architecture</span>
+      </div>
+
+      <div class="edu-card reveal">
+        <h3>Bachelor of Technology — Computer Science</h3>
+        <p>Technocrats Institute of Technology Excellence, Bhopal, India · 2018 – 2022</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section section-contact">
+    <div class="section-inner">
+      <p class="section-kicker reveal">06 — Contact</p>
+      <h2 class="section-title big reveal">Let's talk about your team.</h2>
+      <p class="section-desc reveal">
+        Actively interviewing for <strong>SDE-3</strong> and <strong>Senior Software Engineer</strong>
+        backend roles at product companies. If you're hiring, I'd love to hear about the problem
+        you're solving.
+      </p>
+      <div class="contact-links reveal">
+        <a href="mailto:gauravk.sde@gmail.com" class="contact-card">
+          <span class="contact-icon">✉</span>
+          <span>
+            <strong>Email</strong>
+            <small>gauravk.sde@gmail.com</small>
+          </span>
+        </a>
+        <a href="https://www.linkedin.com/in/cgaurav1999/" target="_blank" rel="noopener" class="contact-card">
+          <span class="contact-icon">in</span>
+          <span>
+            <strong>LinkedIn</strong>
+            <small>/in/cgaurav1999</small>
+          </span>
+        </a>
+        <a href="https://github.com/CGaurav1999" target="_blank" rel="noopener" class="contact-card">
+          <span class="contact-icon">⌥</span>
+          <span>
+            <strong>GitHub</strong>
+            <small>@CGaurav1999</small>
+          </span>
+        </a>
+        <a href="assets/Gaurav_Kumar_Resume.pdf" download class="contact-card">
+          <span class="contact-icon">⬇</span>
+          <span>
+            <strong>Résumé</strong>
+            <small>Download PDF</small>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>Designed &amp; built by Gaurav Kumar · 2026</p>
+  </footer>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
