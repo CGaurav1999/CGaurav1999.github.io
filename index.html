@@ -15,6 +15,8 @@
 
 <div class="noise"></div>
 <div class="glow" id="cursorGlow"></div>
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
 
 <nav id="navbar">
   <div class="nav-inner">
@@ -67,6 +69,11 @@
         <span class="dot-sep">•</span>
         <span>🧩 Java · Spring Boot · Kafka</span>
       </div>
+
+      <div class="pipeline reveal" aria-label="Diagram of an event-driven pipeline: Lowe's and Infosys services publish to a partitioned Kafka topic; consumers index into Elasticsearch, cache via Redis, and archive documents.">
+        <svg id="pipelineSvg" viewBox="0 0 1180 400" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+      <p class="pipeline-caption reveal">The kind of system I build: services → Kafka → search, cache &amp; archive — at 200M+ events/day.</p>
     </div>
     <div class="scroll-cue reveal"><span></span>scroll</div>
   </section>
@@ -294,7 +301,7 @@
         you're solving.
       </p>
       <div class="contact-links reveal">
-        <a href="mailto:gauravk.sde@gmail.com" class="contact-card">
+        <a href="mailto:gauravk.sde@gmail.com" class="contact-card" id="emailCard">
           <span class="contact-icon">✉</span>
           <span>
             <strong>Email</strong>

@@ -51,6 +51,30 @@ ul { list-style: none; }
   transition: opacity 0.3s ease;
 }
 
+/* ---------- AMBIENT BLOBS ---------- */
+.blob {
+  position: fixed; z-index: 0; border-radius: 50%;
+  filter: blur(90px); opacity: 0.16; pointer-events: none;
+}
+.blob-1 {
+  width: 420px; height: 420px; background: var(--accent);
+  top: -120px; left: -120px;
+  animation: blobMove1 20s ease-in-out infinite;
+}
+.blob-2 {
+  width: 380px; height: 380px; background: #60a5fa;
+  bottom: -140px; right: -120px;
+  animation: blobMove2 24s ease-in-out infinite;
+}
+@keyframes blobMove1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(90px, 70px) scale(1.15); }
+}
+@keyframes blobMove2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-70px, -60px) scale(1.1); }
+}
+
 /* ---------- NAV ---------- */
 #navbar {
   position: fixed; top: 0; left: 0; right: 0; z-index: 100;
@@ -190,6 +214,31 @@ ul { list-style: none; }
 }
 @keyframes scrollMove { 0%,100% { opacity: 0.3; } 50% { opacity: 1; } }
 
+/* ---------- PIPELINE DIAGRAM ---------- */
+.pipeline {
+  width: 100%; max-width: 1040px;
+  margin: 3.2rem auto 0.8rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 10px;
+}
+.pipeline svg { width: 100%; height: auto; display: block; min-height: 220px; }
+.pipeline svg text { font-family: var(--sans); }
+.pipeline-caption {
+  text-align: center; font-size: 0.82rem; color: var(--text-faint);
+  font-family: var(--mono); max-width: 640px; margin: 0 auto;
+}
+.flow { animation: dashMove 1.4s linear infinite; }
+@keyframes dashMove { to { stroke-dashoffset: -26; } }
+.msg { animation: slideMove linear infinite; }
+@keyframes slideMove { from { transform: translateX(0); } to { transform: translateX(var(--d)); } }
+
+@media (max-width: 720px) {
+  .pipeline { margin-top: 2.2rem; }
+  .pipeline svg { min-height: 260px; }
+}
+
 /* ---------- SECTIONS ---------- */
 .section { position: relative; z-index: 2; padding: 110px 28px; }
 .section-alt { background: var(--bg-alt); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
@@ -220,9 +269,10 @@ ul { list-style: none; }
 .stat-card {
   background: var(--surface); border: 1px solid var(--border);
   border-radius: 12px; padding: 22px 18px;
-  transition: border-color 0.25s ease, transform 0.25s ease;
+  transition: border-color 0.25s ease, transform 0.2s ease;
+  will-change: transform;
 }
-.stat-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.stat-card:hover { border-color: var(--accent); }
 .stat-num {
   font-family: var(--mono); font-size: 2.1rem; font-weight: 700; color: var(--accent);
   margin-bottom: 6px;
@@ -271,9 +321,10 @@ ul { list-style: none; }
 .work-card {
   background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
   padding: 28px 24px; display: flex; flex-direction: column; gap: 12px;
-  transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+  transition: border-color 0.25s ease, transform 0.2s ease, background 0.25s ease;
+  will-change: transform;
 }
-.work-card:hover { border-color: var(--accent); transform: translateY(-4px); background: var(--surface-hover); }
+.work-card:hover { border-color: var(--accent); background: var(--surface-hover); }
 .work-card-top { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
 .work-index { font-family: var(--mono); color: var(--text-faint); font-size: 0.85rem; }
 .work-card h3 { font-size: 1.08rem; font-weight: 700; letter-spacing: -0.01em; }
@@ -295,9 +346,10 @@ ul { list-style: none; }
 .achieve-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 2.2rem; }
 .achieve-card {
   display: block; background: var(--surface); border: 1px solid var(--border);
-  border-radius: 12px; padding: 24px; transition: border-color 0.25s ease, transform 0.25s ease;
+  border-radius: 12px; padding: 24px; transition: border-color 0.25s ease, transform 0.2s ease;
+  will-change: transform;
 }
-a.achieve-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+a.achieve-card:hover { border-color: var(--accent); }
 .achieve-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
 .achieve-card p { color: var(--text-dim); font-size: 0.88rem; }
 .achieve-link { display: inline-block; margin-top: 10px; color: var(--accent); font-size: 0.8rem; font-family: var(--mono); }
