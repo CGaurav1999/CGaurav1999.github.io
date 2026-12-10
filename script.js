@@ -116,20 +116,13 @@ if (emailCard) {
   });
 }
 
-// Animated Kafka-style pipeline diagram
+// Animated Kafka-style pipeline diagram (separate layouts so nothing crops on small screens)
 (function buildPipeline() {
   const svg = document.getElementById('pipelineSvg');
   if (!svg) return;
 
   const palette = { flow: '#5b7fd6', search: '#5eead4', cache: '#fbbf24', archive: '#fb7185' };
-
-  const box = (x, y, w, h, label, sub, col) => `
-    <g>
-      <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="#12151b" stroke="${col}" stroke-width="1.5"/>
-      <rect x="${x}" y="${y}" width="5" height="${h}" rx="2.5" fill="${col}"/>
-      <text x="${x + 20}" y="${y + h / 2 - 5}" font-size="16" font-weight="600" fill="#eef0f3">${label}</text>
-      <text x="${x + 20}" y="${y + h / 2 + 17}" font-size="12.5" fill="#9aa3b2">${sub}</text>
-    </g>`;
+  const msgColors = [palette.search, palette.flow, palette.cache, palette.archive];
 
   const producers = [
     ['Merchandising Hub', "Lowe's · REST producers", palette.flow],
@@ -142,49 +135,99 @@ if (emailCard) {
     ['Archive Store', '200M+ docs / day', palette.archive],
   ];
 
-  const py = [30, 150, 270];
-  const TX = 310, TW = 500, TY = 55, TH = 270;
+  const box = (x, y, w, h, label, sub, col, fs1, fs2) => `
+    <g>
+      <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="#12151b" stroke="${col}" stroke-width="1.5"/>
+      <rect x="${x}" y="${y}" width="5" height="${h}" rx="2.5" fill="${col}"/>
+      <text x="${x + 18}" y="${y + h / 2 - 4}" font-size="${fs1}" font-weight="600" fill="#eef0f3">${label}</text>
+      <text x="${x + 18}" y="${y + h / 2 + 16}" font-size="${fs2}" fill="#9aa3b2">${sub}</text>
+    </g>`;
 
-  let g = '';
-  producers.forEach((p, i) => {
-    g += `<path class="flow" d="M250 ${py[i] + 40} C285 ${py[i] + 40} 285 ${110 + i * 80} ${TX} ${110 + i * 80}" stroke="${p[2]}" stroke-width="2" fill="none" stroke-dasharray="7 6"/>`;
-  });
-  sinks.forEach((p, i) => {
-    g += `<path class="flow" d="M${TX + TW} ${110 + i * 80} C${TX + TW + 45} ${110 + i * 80} ${TX + TW + 40} ${py[i] + 40} 900 ${py[i] + 40}" stroke="${p[2]}" stroke-width="2" fill="none" stroke-dasharray="7 6"/>`;
-  });
-  producers.forEach((p, i) => { g += box(20, py[i], 230, 80, p[0], p[1], p[2]); });
-  sinks.forEach((p, i) => { g += box(900, py[i], 260, 80, p[0], p[1], p[2]); });
-
-  g += `
-    <rect x="${TX}" y="${TY}" width="${TW}" height="${TH}" rx="16" fill="#0d0f14" stroke="#22262f" stroke-width="1.5"/>
-    <text x="${TX + 20}" y="${TY + 30}" font-size="15" font-weight="700" fill="#eef0f3">Kafka Topic</text>
-    <text x="${TX + TW - 20}" y="${TY + 30}" font-size="12" text-anchor="end" fill="#9aa3b2">3 partitions · async</text>
-    <defs><clipPath id="lane"><rect x="${TX + 80}" y="${TY + 42}" width="${TW - 100}" height="${TH - 70}"/></clipPath></defs>
-  `;
-
-  const msgColors = [palette.search, palette.flow, palette.cache, palette.archive];
-  for (let p = 0; p < 3; p++) {
-    const y = TY + 50 + p * 78;
-    g += `<text x="${TX + 18}" y="${y + 28}" font-size="12.5" fill="#5c6472">P${p}</text>`;
-    g += `<rect x="${TX + 80}" y="${y + 6}" width="${TW - 100}" height="36" rx="7" fill="#08090c" stroke="#22262f"/>`;
-    g += `<g clip-path="url(#lane)">`;
-    for (let rep = 0; rep < 2; rep++) {
-      g += `<g class="msg" style="--d:${TW - 100 + 60}px;animation-delay:${-p * 1.1 - rep * 2.3}s;animation-duration:${4.2 + p * 0.6}s">`;
-      for (let k = 0; k < 9; k++) {
-        const x = TX + 80 - 60 - k * 56;
-        g += `<rect x="${x}" y="${y + 10}" width="42" height="28" rx="5" fill="${msgColors[(k + p + rep * 2) % 4]}" opacity="${0.5 + ((k * 31) % 40) / 100}"/>`;
+  // Shared "topic" renderer: draws the Kafka box + animated scrolling messages.
+  // Returns markup; caller supplies the box's geometry.
+  function topicMarkup(TX, TY, TW, TH, laneX, laneW, rowGap, rowH, clipId) {
+    let t = `
+      <rect x="${TX}" y="${TY}" width="${TW}" height="${TH}" rx="16" fill="#0d0f14" stroke="#22262f" stroke-width="1.5"/>
+      <text x="${TX + 18}" y="${TY + 26}" font-size="14" font-weight="700" fill="#eef0f3">Kafka Topic</text>
+      <text x="${TX + TW - 18}" y="${TY + 26}" font-size="11" text-anchor="end" fill="#9aa3b2">3 partitions · async</text>
+      <defs><clipPath id="${clipId}"><rect x="${laneX}" y="${TY + 38}" width="${laneW}" height="${rowGap * 3}"/></clipPath></defs>
+    `;
+    for (let p = 0; p < 3; p++) {
+      const y = TY + 44 + p * rowGap;
+      t += `<text x="${laneX - 16}" y="${y + rowH / 2 + 4}" font-size="11" text-anchor="end" fill="#5c6472">P${p}</text>`;
+      t += `<rect x="${laneX}" y="${y}" width="${laneW}" height="${rowH}" rx="6" fill="#08090c" stroke="#22262f"/>`;
+      t += `<g clip-path="url(#${clipId})">`;
+      for (let rep = 0; rep < 2; rep++) {
+        t += `<g class="msg" style="--d:${laneW + 60}px;animation-delay:${-p * 1.1 - rep * 2.3}s;animation-duration:${4.2 + p * 0.6}s">`;
+        for (let k = 0; k < 10; k++) {
+          const x = laneX - 56 - k * 52;
+          t += `<rect x="${x}" y="${y + 4}" width="38" height="${rowH - 8}" rx="5" fill="${msgColors[(k + p + rep * 2) % 4]}" opacity="${0.5 + ((k * 31) % 40) / 100}"/>`;
+        }
+        t += `</g>`;
       }
-      g += `</g>`;
+      t += `</g>`;
     }
-    g += `</g>`;
+    t += `<text x="${TX + TW / 2}" y="${TY + TH - 14}" font-size="11.5" text-anchor="middle" fill="#9aa3b2">Spring Boot consumers · async processing</text>`;
+    return t;
   }
-  g += `<text x="${TX + TW / 2}" y="${TY + TH - 14}" font-size="12.5" text-anchor="middle" fill="#9aa3b2">Spring Boot consumers · asynchronous event processing</text>`;
 
-  svg.innerHTML = g;
+  function buildWide() {
+    const py = [30, 150, 270];
+    const TX = 310, TW = 500, TY = 55, TH = 300;
 
-  const resizeViewBox = () => {
-    svg.setAttribute('viewBox', window.innerWidth < 680 ? '280 10 620 380' : '0 0 1180 400');
+    let g = '';
+    producers.forEach((p, i) => {
+      g += `<path class="flow" d="M250 ${py[i] + 40} C285 ${py[i] + 40} 285 ${110 + i * 80} ${TX} ${110 + i * 80}" stroke="${p[2]}" stroke-width="2" fill="none" stroke-dasharray="7 6"/>`;
+    });
+    sinks.forEach((p, i) => {
+      g += `<path class="flow" d="M${TX + TW} ${110 + i * 80} C${TX + TW + 45} ${110 + i * 80} ${TX + TW + 40} ${py[i] + 40} 900 ${py[i] + 40}" stroke="${p[2]}" stroke-width="2" fill="none" stroke-dasharray="7 6"/>`;
+    });
+    producers.forEach((p, i) => { g += box(20, py[i], 230, 80, p[0], p[1], p[2], 16, 12.5); });
+    sinks.forEach((p, i) => { g += box(900, py[i], 260, 80, p[0], p[1], p[2], 16, 12.5); });
+
+    g += topicMarkup(TX, TY, TW, TH, TX + 80, TW - 100, 68, 32, 'lane-wide');
+
+    svg.setAttribute('viewBox', '0 0 1180 420');
+    svg.innerHTML = g;
+  }
+
+  function buildStacked() {
+    // Vertical: producers stack -> arrow -> topic -> arrow -> sinks stack. Nothing sits outside the viewBox.
+    const W = 360, PAD = 15, BW = W - PAD * 2, BH = 64, GAP = 10;
+    let y = 16;
+    let g = '';
+
+    const arrow = (cx, ay) => `
+      <line x1="${cx}" y1="${ay}" x2="${cx}" y2="${ay + 30}" stroke="#3a4152" stroke-width="2" stroke-dasharray="5 5" class="flow"/>
+      <path d="M${cx - 6} ${ay + 24} L${cx} ${ay + 32} L${cx + 6} ${ay + 24}" fill="none" stroke="#3a4152" stroke-width="2"/>
+    `;
+
+    producers.forEach((p) => { g += box(PAD, y, BW, BH, p[0], p[1], p[2], 14.5, 11.5); y += BH + GAP; });
+    y -= GAP;
+    g += arrow(W / 2, y);
+    y += 36;
+
+    const TY = y, TW = BW, TX = PAD, laneX = TX + 54, laneW = TW - 70, rowGap = 56, rowH = 26, TH = 44 + rowGap * 3 + 26;
+    g += topicMarkup(TX, TY, TW, TH, laneX, laneW, rowGap, rowH, 'lane-stacked');
+    y = TY + TH;
+
+    g += arrow(W / 2, y);
+    y += 36;
+
+    sinks.forEach((p) => { g += box(PAD, y, BW, BH, p[0], p[1], p[2], 14.5, 11.5); y += BH + GAP; });
+    y += 6;
+
+    svg.setAttribute('viewBox', `0 0 ${W} ${y}`);
+    svg.innerHTML = g;
+  }
+
+  let mode = null;
+  const render = () => {
+    const next = window.innerWidth < 720 ? 'stacked' : 'wide';
+    if (next === mode) return;
+    mode = next;
+    if (next === 'stacked') buildStacked(); else buildWide();
   };
-  resizeViewBox();
-  window.addEventListener('resize', resizeViewBox, { passive: true });
+  render();
+  window.addEventListener('resize', render, { passive: true });
 })();
