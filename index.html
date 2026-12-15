@@ -1,344 +1,521 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gaurav Kumar — Backend Software Engineer</title>
-<meta name="description" content="Gaurav Kumar — Backend Software Engineer specializing in Java, Spring Boot, Kafka and distributed systems. 4 years building high-throughput services at Infosys (American Express) and Lowe's India.">
-<link rel="icon" href="data:,">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gaurav Kumar — Backend Engineer</title>
+<meta name="description" content="Gaurav Kumar — Backend Software Engineer (Java, Spring Boot, Kafka) in Bengaluru. 4+ years building high-throughput microservices and event-driven systems. Open to SDE-3 and Senior Software Engineer roles.">
+<meta property="og:title" content="Gaurav Kumar — Backend Engineer">
+<meta property="og:description" content="Java · Spring Boot · Kafka. 200M+ docs/day archived, 80% faster APIs. Open to SDE-3 / Senior SWE roles.">
+<meta property="og:url" content="https://cgaurav1999.github.io/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident engineer-to-hiring-manager; precise numbers, no fluff, a little play.
+   IDEA: the page is his IDE + a running event stream — code, terminal, and a live Kafka topic.
+   PICTURE: an editor window with tabs in the hero; a clickable pipeline where events flow producer → partition → sink.
+   COLOUR and TYPE: deep navy field; electric blue, teal, yellow, coral accents; Sora 800 headings, Manrope body, JetBrains Mono for code.
+   LAYOUT: hero split (pitch | IDE) stacking under 1000px; live-stats band; pipeline; filterable experience; skills; proof; terminal contact. */
+:root{color-scheme:dark;--bg:#070d24;--bg2:#0c1534;--panel:#0f1a3d;--line:#22305f;--ink:#eef1ff;--mute:#9ba7d8;--blue:#6c7bff;--teal:#3fd0c9;--yel:#ffe066;--red:#ff6b4a;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4.2vw,44px);font-weight:800}
+a{color:var(--teal)}:focus-visible{outline:3px solid var(--yel);outline-offset:3px;border-radius:8px}
+.band{padding:clamp(48px,7vw,104px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.kick{font:500 14px var(--mono);color:var(--teal);margin:0 0 12px}.kick::before{content:"// "}
+.lead{color:var(--mute);max-width:680px;margin:14px 0 0;font-size:17px}
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 
-<div class="noise"></div>
-<div class="glow" id="cursorGlow"></div>
-<div class="blob blob-1"></div>
-<div class="blob blob-2"></div>
+<style>
+nav{position:sticky;top:0;z-index:20;background:rgba(7,13,36,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:14px;padding:10px max(5vw,16px);max-width:1340px}
+.logo{font:700 18px var(--mono);color:var(--ink);text-decoration:none;margin-right:auto;white-space:nowrap}
+.logo b{color:var(--teal)}.logo i{color:var(--yel);font-style:normal}
+.nl{display:flex;gap:2px}.nl a{color:var(--mute);text-decoration:none;padding:10px 12px;font-weight:600;font-size:15px;border-radius:8px;white-space:nowrap}
+.nl a:hover,.nl a.on{color:var(--ink);background:var(--panel)}
+.kbtn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--mute);font:500 14px var(--mono);cursor:pointer}
+.kbtn kbd{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+.prog{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--blue),var(--teal),var(--yel))}
+@media(max-width:820px){nav .wrap{flex-wrap:wrap;row-gap:4px}.nl{order:3;width:100%;overflow-x:auto;scrollbar-width:none}.nl a{flex:none;padding:8px 10px}.kbtn span{display:none}}
+</style>
+<nav aria-label="Main"><div class="wrap">
+  <a class="logo" href="#top"><b>&lt;</b>gaurav<i>.</i>kumar <b>/&gt;</b></a>
+  <div class="nl" id="nl"><a href="#impact">Impact</a><a href="#pipeline">Pipeline</a><a href="#work">Experience</a><a href="#skills">Skills</a><a href="#proof">Credentials</a><a href="#contact">Contact</a></div>
+  <button class="kbtn" id="openK" type="button" aria-label="Open command palette"><span>Quick actions</span><kbd>Ctrl K</kbd></button>
+</div><div class="prog" id="prog"></div></nav>
 
-<nav id="navbar">
-  <div class="nav-inner">
-    <a href="#top" class="nav-logo">GK<span>.</span></a>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#about" class="nav-link">About</a></li>
-      <li><a href="#experience" class="nav-link">Experience</a></li>
-      <li><a href="#work" class="nav-link">Case Studies</a></li>
-      <li><a href="#skills" class="nav-link">Skills</a></li>
-      <li><a href="#achievements" class="nav-link">Achievements</a></li>
-      <li><a href="#contact" class="nav-link">Contact</a></li>
-    </ul>
-    <a href="assets/Gaurav_Kumar_Resume.pdf" class="btn btn-small" download>Résumé</a>
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
-      <span></span><span></span><span></span>
-    </button>
+<style>
+.hero{position:relative;overflow:hidden;padding-top:clamp(40px,6vw,80px)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 400px at 15% 10%,rgba(108,123,255,.28),transparent 70%),radial-gradient(520px 420px at 90% 70%,rgba(63,208,201,.18),transparent 70%);pointer-events:none}
+.gridbg{position:absolute;inset:0;background-image:linear-gradient(rgba(108,123,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(108,123,255,.07) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(180deg,#000 30%,transparent);pointer-events:none}
+.sym{position:absolute;font:700 22px var(--mono);color:rgba(155,167,216,.16);animation:drift 14s ease-in-out infinite;pointer-events:none;user-select:none}
+@keyframes drift{50%{transform:translateY(-22px) rotate(6deg)}}
+.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center}
+.hgrid>*{min-width:0}
+@media(max-width:1000px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+.status{display:inline-flex;align-items:center;gap:10px;background:rgba(63,208,201,.1);border:1px solid rgba(63,208,201,.45);padding:8px 14px;border-radius:999px;font-weight:600;font-size:14.5px}
+.status i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--teal);animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(63,208,201,.7)}70%,100%{box-shadow:0 0 0 10px rgba(63,208,201,0)}}
+.hero h1{font-size:clamp(46px,7.4vw,92px);font-weight:800;letter-spacing:-.025em;margin:22px 0 12px}
+.hero h1 span{background:linear-gradient(100deg,#fff 30%,var(--teal) 70%,var(--yel));-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font:500 clamp(17px,2vw,21px) var(--mono);color:var(--yel);min-height:1.6em;margin:0 0 18px}
+.role .c{display:inline-block;width:10px;height:1.1em;background:var(--yel);vertical-align:-3px;margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.pitch{font-size:clamp(17px,1.8vw,19.5px);color:var(--mute);max-width:620px;margin:0}.pitch b{color:var(--ink);font-weight:700}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{position:relative;display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:0 20px;border-radius:12px;font-weight:700;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--panel);cursor:pointer;font-size:15.5px;font-family:inherit;transition:transform .2s,box-shadow .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--blue);box-shadow:0 10px 30px -10px rgba(108,123,255,.6)}
+.btn.pri{background:linear-gradient(135deg,var(--yel),#ffb84a);color:#120c00;border:0}
+.btn svg{width:18px;height:18px;flex:none}
+.facts{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:26px;font:500 13.5px var(--mono);color:var(--mute)}
+.facts span::before{content:"▹ ";color:var(--teal)}
+</style>
+<header class="band hero" id="top">
+  <div class="gridbg"></div>
+  <span class="sym" style="top:12%;left:48%">{ }</span><span class="sym" style="top:70%;left:4%;animation-delay:-4s">=&gt;</span><span class="sym" style="top:18%;right:4%;animation-delay:-7s">λ</span><span class="sym" style="bottom:8%;left:44%;animation-delay:-2s">&lt;/&gt;</span><span class="sym" style="top:46%;left:38%;animation-delay:-9s">@</span><span class="sym" style="bottom:20%;right:2%;animation-delay:-5s">::</span>
+  <div class="wrap hgrid">
+    <div>
+      <span class="status"><i></i>Open to SDE-3 &amp; Senior Software Engineer roles</span>
+      <h1><span>Gaurav Kumar</span></h1>
+      <p class="role" aria-live="polite"><span id="role">Backend Engineer</span><span class="c"></span></p>
+      <p class="pitch">I build <b>Java, Spring Boot and Kafka</b> systems that move serious volume, from archiving <b>200M+ documents a day</b> for American Express to cutting API latency by <b>80%</b> at Lowe’s.</p>
+      <div class="cta">
+        <a class="btn pri" href="mailto:gauravk.sde@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Hire me</a>
+        <a class="btn" href="https://www.linkedin.com/in/cgaurav1999/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg>LinkedIn</a>
+        <a class="btn" href="https://github.com/CGaurav1999" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.8-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>GitHub</a>
+      </div>
+      <div class="facts"><span>Bengaluru, India</span><span>4+ yrs backend</span><span>Retail + fintech scale</span></div>
+    </div>
+    <div class="rv" style="transition-delay:.15s">
+
+<style>
+.ide{border-radius:16px;border:1px solid var(--line);background:#0a1230;box-shadow:0 40px 80px -30px rgba(0,0,0,.7),0 0 0 1px rgba(108,123,255,.12),0 0 60px -20px rgba(108,123,255,.5);overflow:hidden;transform:perspective(1200px) rotateY(-4deg) rotateX(2deg);transition:transform .5s}
+.ide:hover{transform:none}
+.bar{display:flex;align-items:center;gap:7px;padding:12px 14px;background:#0d1739;border-bottom:1px solid var(--line)}
+.bar i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}
+.bar span{margin-left:auto;font:500 12.5px var(--mono);color:var(--mute)}
+.tabs{display:flex;background:#0b1434;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:none;font:500 13.5px var(--mono);color:var(--mute);background:none;border:0;border-right:1px solid var(--line);padding:11px 16px;cursor:pointer;border-bottom:2px solid transparent;min-height:44px}
+.tabs button[aria-selected=true]{color:var(--ink);background:#0a1230;border-bottom-color:var(--teal)}
+.code{margin:0;padding:18px 0;font:14px/1.7 var(--mono);min-height:340px;overflow-x:auto;counter-reset:ln}
+.code .l{display:block;padding:0 18px 0 0;white-space:pre;opacity:0;animation:typein .35s forwards}
+.code .l::before{counter-increment:ln;content:counter(ln);display:inline-block;width:3.2em;padding-right:1em;text-align:right;color:#3d4b80}
+@keyframes typein{to{opacity:1}}
+.k{color:#ff8fb1}.an{color:var(--yel)}.s{color:#9ef0b0}.n{color:#ffb86b}.cm{color:#5c6aa3;font-style:italic}.ty{color:var(--teal)}.ky{color:#8fa0ff}
+.code .pr{color:var(--teal)}.code .ok{color:#9ef0b0}
+@media(max-width:600px){.ide{transform:none}.code{font-size:12.5px;min-height:300px}.code .l::before{width:2.4em}}
+</style>
+      <div class="ide" id="ide">
+        <div class="bar"><i></i><i></i><i></i><span>~/gaurav-kumar</span></div>
+        <div class="tabs" role="tablist" aria-label="Editor files">
+          <button role="tab" aria-selected="true" data-f="java">GauravKumar.java</button>
+          <button role="tab" aria-selected="false" data-f="yml">application.yml</button>
+          <button role="tab" aria-selected="false" data-f="sh">impact.sh</button>
+        </div>
+        <pre class="code" id="code" role="tabpanel"></pre>
+      </div>
+    </div>
   </div>
-</nav>
+</header>
 
-<main id="top">
+<style>
+.stats{background:var(--bg2);border-block:1px solid var(--line)}
+.sg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+.st{position:relative;padding:22px 20px;border-radius:16px;background:var(--panel);border:1px solid var(--line);overflow:hidden}
+.st::after{content:"";position:absolute;inset:auto -30% -60% auto;width:160px;height:160px;border-radius:50%;background:var(--c);opacity:.12;filter:blur(10px)}
+.st b{display:block;font:800 clamp(32px,3.6vw,48px)/1 Sora,system-ui,sans-serif;color:var(--c);white-space:nowrap}
+.st span{display:block;color:var(--mute);font-size:14.5px;margin-top:10px}
+.st.live{grid-column:span 2;background:linear-gradient(135deg,#13205a,#0f1a3d)}
+.st.live b{font-family:var(--mono);font-weight:700;font-size:clamp(28px,3.4vw,44px)}
+.st.live em{font-style:normal;font:500 12.5px var(--mono);color:var(--teal);display:inline-flex;align-items:center;gap:6px}
+.st.live em::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);animation:ping 1.6s infinite}
+.foot{font-size:13px;color:var(--mute);margin:14px 0 0}
+@media(max-width:1100px){.sg{grid-template-columns:repeat(2,minmax(0,1fr))}.st.live{grid-column:1/-1}}
+@media(max-width:420px){.sg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band stats" id="impact" aria-label="Impact"><div class="wrap">
+  <p class="kick rv">impact.metrics()</p>
+  <div class="sg">
+    <div class="st live rv" style="--c:var(--yel)"><em>LIVE</em><b id="tick">0</b><span>documents archived since you opened this page, at the 200M-a-day rate of the system I helped build*</span></div>
+    <div class="st rv" style="--c:var(--teal)"><b data-to="80" data-suf="%">0%</b><span>faster API responses with cache-first reads on Redis</span></div>
+    <div class="st rv" style="--c:#8fa0ff"><b data-to="40" data-suf="%">0%</b><span>faster HTML generation via pre-assembled templates</span></div>
+    <div class="st rv" style="--c:var(--red)"><b data-to="600" data-suf="+">0+</b><span>DSA problems solved on LeetCode and GeeksforGeeks</span></div>
+  </div>
+  <p class="foot">*Estimate: elapsed seconds × (200,000,000 ÷ 86,400).</p>
+</div></section>
 
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-inner">
-      <p class="eyebrow reveal">
-        <span class="status-dot"></span>
-        Open to SDE-3 / Senior Software Engineer roles
-      </p>
-      <h1 class="hero-title reveal">
-        Gaurav Kumar
-      </h1>
-      <h2 class="hero-sub reveal">
-        I build backend systems that don't fall over<br class="br-desktop"> at scale.
-      </h2>
-      <p class="hero-desc reveal">
-        4 years designing and shipping high-throughput, event-driven services in
-        <strong>Java</strong> and <strong>Spring Boot</strong> — the kind that index millions of
-        search events, archive 200M+ documents a day, and keep p99 latency low when traffic spikes.
-        Currently at <strong>Lowe's India</strong>; previously built notification infrastructure for
-        <strong>American Express</strong> via Infosys.
-      </p>
-      <div class="hero-actions reveal">
-        <a href="#work" class="btn btn-primary">See case studies</a>
-        <a href="#contact" class="btn btn-ghost">Get in touch</a>
-      </div>
-      <div class="hero-meta reveal">
-        <span>📍 Bengaluru, India</span>
-        <span class="dot-sep">•</span>
-        <span>🕐 4 yrs backend experience</span>
-        <span class="dot-sep">•</span>
-        <span>🧩 Java · Spring Boot · Kafka</span>
-      </div>
+<style>
+.pl{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin-top:30px}
+.plbox{position:relative;border:1px solid var(--line);border-radius:20px;background:radial-gradient(800px 300px at 50% 0%,rgba(108,123,255,.12),transparent),var(--bg2);padding:10px}
+.fig{position:relative;height:440px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font-family:Manrope,system-ui,sans-serif}
+.node{cursor:pointer}.node:hover rect.b,.node:focus rect.b{stroke-width:3}
+.node:focus{outline:none}.node:focus-visible rect.b{stroke:var(--yel)}
+.plctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.plctl .hint{color:var(--mute);font-size:14.5px}
+.tog{display:inline-flex;gap:6px;flex-wrap:wrap}
+.tog button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 14.5px Manrope,system-ui,sans-serif;cursor:pointer}
+.tog button:hover{border-color:var(--teal)}
+.tog button.burst{background:var(--teal);color:#04211f;border-color:var(--teal)}
+@media(max-width:760px){.fig{height:560px}}
+</style>
+<section class="band" id="pipeline"><div class="wrap">
+  <p class="kick rv">architecture.explore()</p>
+  <h2 class="rv">The kind of system I build — try it.</h2>
+  <p class="lead rv">Tap a producer to publish an event. Watch it land on a Kafka partition and get consumed into search, cache or long-term archive — the same shape as the pipelines I’ve shipped at Lowe’s and American Express.</p>
+  <div class="pl rv">
+    <div class="plctl"><span class="hint" id="plhint">Events processed: <b id="evc">0</b></span>
+      <div class="tog"><button type="button" id="burst" class="burst">Publish 25 events</button><button type="button" id="auto" aria-pressed="true">Pause stream</button></div></div>
+    <div class="plbox"><div class="fig" id="fig"><svg id="pl" role="img" aria-label="Interactive pipeline: three producers publish events to a three-partition Kafka topic, consumed into Elasticsearch, Redis cache and an archive."></svg></div></div>
+  </div>
+</div></section>
 
-      <div class="pipeline reveal" aria-label="Diagram of an event-driven pipeline: Lowe's and Infosys services publish to a partitioned Kafka topic; consumers index into Elasticsearch, cache via Redis, and archive documents.">
-        <svg id="pipelineSvg" viewBox="0 0 1180 400" preserveAspectRatio="xMidYMid meet"></svg>
-      </div>
-      <p class="pipeline-caption reveal">The kind of system I build: services → Kafka → search, cache &amp; archive — at 200M+ events/day.</p>
+<style>
+.work{background:var(--bg2);border-block:1px solid var(--line)}
+.flt{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 8px}
+.chip{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--mute);font:600 14px Manrope,system-ui,sans-serif;cursor:pointer;transition:all .2s}
+.chip:hover{color:var(--ink);border-color:var(--blue)}
+.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.fstat{font:500 13.5px var(--mono);color:var(--teal);min-height:1.6em;margin:0 0 22px}
+.tl{position:relative;display:grid;gap:26px;padding-left:34px}
+.tl::before{content:"";position:absolute;left:10px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--teal),var(--blue),transparent)}
+.job{position:relative;padding:clamp(20px,3vw,32px);border:1px solid var(--line);border-radius:20px;background:var(--panel)}
+.job::before{content:"";position:absolute;left:-31px;top:34px;width:16px;height:16px;border-radius:50%;background:var(--bg2);border:3px solid var(--teal);box-shadow:0 0 0 6px rgba(63,208,201,.12)}
+.spot{background:radial-gradient(500px circle at var(--mx,50%) var(--my,50%),rgba(108,123,255,.12),transparent 40%),var(--panel)}
+.jh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;align-items:baseline}
+.co{font-size:clamp(22px,2.6vw,30px);font-weight:800}
+.when{font:500 14px var(--mono);color:var(--yel);white-space:nowrap}
+.rl{color:var(--teal);font-weight:700;margin:6px 0 4px}
+.proj{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line)}
+.proj h4{margin:0 0 8px;font:700 16.5px Sora,system-ui,sans-serif;color:var(--ink)}
+.proj h4 small{font:500 13px var(--mono);color:var(--mute);margin-left:8px}
+.job ul{margin:0;padding:0;list-style:none}
+.job li{position:relative;padding:8px 10px 8px 28px;border-radius:10px;transition:opacity .25s,background .25s}
+.job li::before{content:"›";position:absolute;left:10px;top:7px;color:var(--teal);font-weight:800}
+.job li .tg{display:inline-flex;flex-wrap:wrap;gap:6px;margin-left:6px;vertical-align:1px}
+.job li .tg em{font:500 11.5px var(--mono);font-style:normal;color:#c5ccff;background:rgba(108,123,255,.16);padding:1px 7px;border-radius:5px}
+.dim li{opacity:.32}.dim li.hit{opacity:1;background:rgba(63,208,201,.1)}
+@media(max-width:600px){.tl{padding-left:22px}.tl::before{left:4px}.job::before{left:-24px;width:14px;height:14px}.job li .tg{display:flex;margin:6px 0 0}}
+</style>
+<section class="band work" id="work"><div class="wrap">
+  <p class="kick rv">experience.filter(skill)</p>
+  <h2 class="rv">Experience</h2>
+  <div class="flt rv" id="flt" aria-label="Filter experience by skill"></div>
+  <p class="fstat" id="fstat" aria-live="polite"></p>
+  <div class="tl" id="jobs"></div>
+</div></section>
+
+<style>
+.skg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:30px;align-items:start}
+.skc{padding:26px;border-radius:20px;border:1px solid var(--line)}
+.skc h3{font-size:20px;display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.skc h3 i{font:700 15px var(--mono);font-style:normal;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c);flex:none}
+.skc ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.skc li button,.skc li span{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 13px;border-radius:10px;background:var(--bg2);border:1px solid var(--line);font:600 14.5px Manrope,system-ui,sans-serif;color:var(--ink)}
+.skc li button{cursor:pointer}.skc li button:hover{border-color:var(--c);color:var(--c)}
+.skc li button::after{content:"↗";font-size:12px;color:var(--mute)}
+.note{color:var(--mute);font-size:14px;margin-top:16px}
+@media(max-width:980px){.skg{grid-template-columns:repeat(2,minmax(0,1fr))}.skc:last-child{grid-column:1/-1}}
+@media(max-width:640px){.skg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="skills"><div class="wrap">
+  <p class="kick rv">stack.list()</p>
+  <h2 class="rv">What I work with</h2>
+  <div class="skg" id="skg"></div>
+  <p class="note rv">Skills with ↗ jump to the experience where I used them.</p>
+</div></section>
+
+<style>
+.proof{background:var(--bg2);border-block:1px solid var(--line)}
+.pg{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:20px;margin-top:30px}
+.card{padding:26px;border-radius:20px;border:1px solid var(--line);transition:transform .3s,border-color .3s}
+.card:hover{transform:translateY(-4px);border-color:var(--blue)}
+.card h3{font-size:20px;margin-bottom:16px}
+.card ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.ach li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start}
+.ach li b{font:800 20px Sora,system-ui,sans-serif;color:var(--yel);min-width:58px}
+.certs a{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:48px;padding:0 14px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:600}
+.certs a:hover{border-color:var(--teal)}.certs a span{font:500 13px var(--mono);color:var(--teal);white-space:nowrap}
+.edu .deg{font:700 18px Sora,system-ui,sans-serif;margin:0 0 6px}.edu p{margin:0;color:var(--mute)}
+.edu .yr{display:inline-block;margin-top:14px;font:500 13.5px var(--mono);color:var(--yel);border:1px solid var(--line);padding:4px 10px;border-radius:8px}
+@media(max-width:980px){.pg{grid-template-columns:repeat(2,minmax(0,1fr))}.pg>:first-child{grid-column:1/-1}}
+@media(max-width:640px){.pg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band proof" id="proof"><div class="wrap">
+  <p class="kick rv">credentials.verify()</p>
+  <h2 class="rv">Achievements and credentials</h2>
+  <div class="pg">
+    <div class="card spot rv ach"><h3>Achievements</h3><ul>
+      <li><b>300+</b><span>DSA problems solved on <a href="https://leetcode.com/u/Gaurav_8804/" target="_blank" rel="noopener">LeetCode</a></span></li>
+      <li><b>300+</b><span>DSA problems solved on <a href="https://www.geeksforgeeks.org/user/gauravkrsingh849/" target="_blank" rel="noopener">GeeksforGeeks</a></span></li>
+      <li><b>Final</b><span>Finalist, Infosys Hackathon: built the backend APIs end to end for a bidding web app</span></li>
+    </ul></div>
+    <div class="card spot rv" style="transition-delay:.08s"><h3>Certifications</h3><ul class="certs" id="certs"></ul></div>
+    <div class="card spot rv edu" style="transition-delay:.16s"><h3>Education</h3>
+      <p class="deg">B.Tech, Computer Science</p><p>Technocrats Institute of Technology Excellence, Bhopal</p><span class="yr">2018 – 2022</span></div>
+  </div>
+</div></section>
+
+<style>
+.contact{position:relative;overflow:hidden}
+.contact::before{content:"";position:absolute;inset:0;background:radial-gradient(700px 400px at 80% 30%,rgba(108,123,255,.22),transparent 70%),radial-gradient(500px 300px at 10% 90%,rgba(255,107,74,.12),transparent 70%);pointer-events:none}
+.cg{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,64px);align-items:center}
+.contact h2{font-size:clamp(34px,5.4vw,60px)}
+.term{border-radius:16px;border:1px solid var(--line);background:#0a1230;overflow:hidden;box-shadow:0 30px 70px -30px rgba(0,0,0,.8)}
+.term .body{padding:18px;font:14px/1.75 var(--mono)}
+.term .p{color:var(--teal)}.term .o{color:var(--mute);display:block;padding-left:2ch}
+.tact{display:grid;gap:10px;padding:0 18px 18px}
+.tact a,.tact button{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:50px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);text-decoration:none;font:600 15.5px Manrope,system-ui,sans-serif;cursor:pointer;text-align:left;transition:border-color .2s,transform .2s}
+.tact a:hover,.tact button:hover{border-color:var(--teal);transform:translateX(4px)}
+.tact span{font:500 13px var(--mono);color:var(--mute);overflow-wrap:anywhere;text-align:right}
+footer{padding:26px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;max-width:1340px;margin:0 auto}
+footer code{font-family:var(--mono);color:var(--teal)}
+@media(max-width:900px){.cg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band contact" id="contact"><div class="wrap cg">
+  <div class="rv">
+    <p class="kick">contact.init()</p>
+    <h2>Building something that has to scale? Let’s talk.</h2>
+    <p class="lead">I’m looking for an SDE-3 or Senior Software Engineer role where I can own backend services end to end: design, scale and reliability on Java and event-driven systems. Based in Bengaluru.</p>
+  </div>
+  <div class="term rv" style="transition-delay:.12s">
+    <div class="bar"><i></i><i></i><i></i><span>zsh — contact</span></div>
+    <div class="body"><span class="p">$</span> whoami<span class="o">gaurav-kumar · backend engineer · java/spring/kafka</span><span class="p">$</span> status --hiring<span class="o" style="color:#9ef0b0">✔ open to SDE-3 / Senior SWE</span></div>
+    <div class="tact">
+      <button type="button" class="copy" data-v="gauravk.sde@gmail.com">Email <span class="cl">gauravk.sde@gmail.com · copy</span></button>
+      <a href="https://www.linkedin.com/in/cgaurav1999/" target="_blank" rel="noopener">LinkedIn <span>/in/cgaurav1999 ↗</span></a>
+      <a href="https://github.com/CGaurav1999" target="_blank" rel="noopener">GitHub <span>@CGaurav1999 ↗</span></a>
+      <a href="https://leetcode.com/u/Gaurav_8804/" target="_blank" rel="noopener">LeetCode <span>Gaurav_8804 ↗</span></a>
     </div>
-    <div class="scroll-cue reveal"><span></span>scroll</div>
-  </section>
+  </div>
+</div></section>
+<footer><span>© 2026 Gaurav Kumar · Backend Software Engineer, Bengaluru</span><span>Press <code>Ctrl K</code> for quick actions</span></footer>
 
-  <!-- ABOUT -->
-  <section id="about" class="section">
-    <div class="section-inner">
-      <p class="section-kicker reveal">01 — About</p>
-      <div class="about-grid">
-        <div class="about-text reveal">
-          <p>
-            I'm a backend engineer who likes systems that are honest about their failure modes.
-            Over the last four years I've worked mostly on the unglamorous but critical parts of
-            production software — notification pipelines, archival systems, caching layers,
-            search indexing — the kind of infrastructure that has to be correct at 3am, not just
-            on launch day.
-          </p>
-          <p>
-            I started at <strong>Infosys</strong> as a Specialist Programmer embedded with the
-            <strong>American Express</strong> account, where I helped build a self-service
-            notification template platform and a tracking system that archives over 200 million
-            documents daily. I now work at <strong>Lowe's India</strong> on the Merchandising Hub,
-            where I've been rebuilding how data gets ingested, cached and searched.
-          </p>
-          <p>
-            Outside of day-to-day feature work, I spend time on data structures &amp; algorithms
-            (300+ problems each on LeetCode and GeeksforGeeks) and on using AI-assisted tooling
-            responsibly to move faster without cutting corners on tests or reviews.
-          </p>
-        </div>
-        <div class="about-stats reveal">
-          <div class="stat-card">
-            <p class="stat-num" data-count="80">0</p>
-            <p class="stat-label">% faster API response<br>via Redis cache-first reads</p>
-          </div>
-          <div class="stat-card">
-            <p class="stat-num" data-count="200">0</p>
-            <p class="stat-label">million+ documents<br>archived daily</p>
-          </div>
-          <div class="stat-card">
-            <p class="stat-num" data-count="40">0</p>
-            <p class="stat-label">% faster HTML generation<br>via template pre-assembly</p>
-          </div>
-          <div class="stat-card">
-            <p class="stat-num" data-count="4">0</p>
-            <p class="stat-label">years shipping backend<br>systems in production</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+<style>
+.pal{position:fixed;inset:0;z-index:50;display:none;align-items:flex-start;justify-content:center;padding:12vh 16px 16px;background:rgba(3,6,20,.65);backdrop-filter:blur(4px)}
+.pal.open{display:flex}
+.pbox{width:min(560px,100%);border-radius:16px;border:1px solid var(--line);background:#0b1434;box-shadow:0 40px 90px -20px rgba(0,0,0,.8);overflow:hidden}
+.pbox input{width:100%;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:500 16px var(--mono);padding:18px 20px;outline:none}
+.pbox ul{list-style:none;margin:0;padding:8px;max-height:50vh;overflow:auto}
+.pbox li{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:10px;cursor:pointer;min-height:44px;align-items:center}
+.pbox li[aria-selected=true]{background:var(--panel);box-shadow:inset 3px 0 0 var(--teal)}
+.pbox li span{font:500 12.5px var(--mono);color:var(--mute)}
+.pbox .empty{color:var(--mute);padding:16px}
+.toast{position:fixed;left:50%;bottom:24px;z-index:60;transform:translate(-50%,30px);opacity:0;background:var(--teal);color:#04211f;font-weight:700;padding:12px 18px;border-radius:12px;transition:all .3s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<div class="pal" id="pal" role="dialog" aria-modal="true" aria-label="Quick actions"><div class="pbox">
+  <input id="pin" type="text" placeholder="Type a command… e.g. email, linkedin, kafka" autocomplete="off" aria-label="Search actions">
+  <ul id="plist" role="listbox"></ul></div></div>
+<div class="toast" id="toast" role="status"></div>
 
-  <!-- EXPERIENCE -->
-  <section id="experience" class="section section-alt">
-    <div class="section-inner">
-      <p class="section-kicker reveal">02 — Experience</p>
-      <h2 class="section-title reveal">Where I've worked</h2>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2200)};
+const copy=async v=>{try{await navigator.clipboard.writeText(v);toast('Copied '+v)}catch(e){toast(v)}};
 
-      <div class="timeline">
-        <div class="timeline-item reveal">
-          <div class="timeline-dot"></div>
-          <div class="timeline-content">
-            <div class="timeline-head">
-              <h3>Software Engineer</h3>
-              <span class="timeline-date">Nov 2025 — Present</span>
-            </div>
-            <p class="timeline-org">Lowe's India · Merchandising Hub · Bengaluru</p>
-            <ul class="timeline-list">
-              <li>Engineered Kafka-based data ingestion pipelines to stream and index high-volume data into Elasticsearch for real-time search and analytics.</li>
-              <li>Integrated multiple backend REST APIs into existing services while preserving backward compatibility.</li>
-              <li>Designed Redis caching from scratch for frequently accessed APIs, cutting database load and improving response time by <strong>80%</strong>.</li>
-              <li>Adopted AI-assisted development tooling for API development, debugging and unit-test generation.</li>
-            </ul>
-            <div class="tag-row">
-              <span class="tag">Kafka</span><span class="tag">Elasticsearch</span><span class="tag">Redis</span><span class="tag">Spring Boot</span>
-            </div>
-          </div>
-        </div>
+/* role rotator */
+const roles=["Backend Engineer","Java · Spring Boot","Kafka & event streams","Distributed systems","Microservices at scale"];
+let ri=0,ci=roles[0].length,del=true;const rEl=$('#role');
+if(!reduce)(function step(){const w=roles[ri];
+  if(del){ci--;if(ci<=0){del=false;ri=(ri+1)%roles.length}}else{ci++;if(ci>=roles[ri].length){del=true;rEl.textContent=roles[ri];return setTimeout(step,2000)}}
+  rEl.textContent=roles[ri].slice(0,Math.max(ci,0));setTimeout(step,del?35:70)})();
 
-        <div class="timeline-item reveal">
-          <div class="timeline-dot"></div>
-          <div class="timeline-content">
-            <div class="timeline-head">
-              <h3>Specialist Programmer — SDE-1 Backend Developer</h3>
-              <span class="timeline-date">Aug 2022 — Nov 2025</span>
-            </div>
-            <p class="timeline-org">Infosys Ltd. · Client: American Express · Bengaluru</p>
-            <ul class="timeline-list">
-              <li><strong>Firefly</strong> — built a self-service, dynamic notification template management platform from scratch in Java &amp; Spring Boot.</li>
-              <li>Improved HTML generation speed by <strong>40%</strong> by pre-storing assembled templates and injecting runtime values at render time.</li>
-              <li>Enabled template reuse across email, SMS, letters and push notifications; automated template PRs via the GitHub API.</li>
-              <li><strong>Communication Tracking &amp; Archival System</strong> — tracked the full lifecycle of notifications (validation → identification → enrichment → assembly → dispatch) across distributed services.</li>
-              <li>Built microservices archiving <strong>200M+ documents/day</strong> with encryption of PII and account data, using Kafka for async, consistent state transitions.</li>
-            </ul>
-            <div class="tag-row">
-              <span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">Kafka</span><span class="tag">Microservices</span><span class="tag">Security &amp; PII</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+/* IDE */
+const files={
+java:`@Service
+public class GauravKumar implements SeniorEngineer {
 
-  <!-- CASE STUDIES -->
-  <section id="work" class="section">
-    <div class="section-inner">
-      <p class="section-kicker reveal">03 — Case Studies</p>
-      <h2 class="section-title reveal">Selected engineering work</h2>
-      <p class="section-desc reveal">A closer look at three systems I designed and shipped — the problem, the approach, and the measurable outcome.</p>
+  private final int yearsExp = 4;
+  private final List<String> stack = List.of(
+      "Java", "Spring Boot", "Kafka",
+      "Redis", "Elasticsearch");
 
-      <div class="work-grid">
-        <article class="work-card reveal">
-          <div class="work-card-top">
-            <span class="work-index">01</span>
-            <h3>Cache-first Merchandising APIs</h3>
-          </div>
-          <p class="work-problem"><strong>Problem:</strong> High-traffic merchandising APIs were hitting the database on every read, driving up latency and DB load as catalog size grew.</p>
-          <p class="work-approach"><strong>Approach:</strong> Designed a Redis caching layer from the ground up with cache-first read logic, sensible TTLs and invalidation on write, layered alongside new Kafka-driven ingestion into Elasticsearch for search.</p>
-          <p class="work-impact"><strong>Impact:</strong> <span class="impact-badge">80% faster API response time</span>, materially lower database load during peak traffic.</p>
-        </article>
+  // 200M+ docs/day archived · API latency -80%
+  @KafkaListener(topics = "opportunities")
+  public void onRole(Role role) {
+    if (role.level().in(SDE_3, SENIOR)) {
+      reachOut("gauravk.sde@gmail.com");
+    }
+  }
+}`,
+yml:`engineer:
+  name: "Gaurav Kumar"
+  location: "Bengaluru, IN"
+  current: "Lowe's India · Merchandising Hub"
+  previous: "Infosys · American Express"
+  looking-for: ["SDE-3", "Senior Software Engineer"]
+  strengths:
+    - event-driven architecture
+    - high-throughput microservices
+    - caching and performance
+    - secure handling of PII
+  experience-years: 4`,
+sh:`$ ./impact.sh --summary
+→ archival      200,000,000+ docs/day     ✔
+→ api latency   -80%  (redis cache-first) ✔
+→ html render   -40%  (pre-assembled)     ✔
+→ ingestion     kafka → elasticsearch     ✔
+→ security      PII encrypt / decrypt     ✔
+→ dsa           600+ problems solved      ✔
+$ echo $STATUS
+open_to_work: SDE-3 | Senior SWE`};
+const hlJava=l=>esc(l).replace(/("[^"]*")|(@\w+)|(\/\/.*$)|\b(public|private|final|class|implements|void|if|return|new|int)\b|\b(\d+)\b|\b([A-Z]\w+)\b/g,(m,s,a,c,k,n,t)=>s?`<span class="s">${s}</span>`:a?`<span class="an">${a}</span>`:c?`<span class="cm">${c}</span>`:k?`<span class="k">${k}</span>`:n?`<span class="n">${n}</span>`:`<span class="ty">${t}</span>`);
+const hlYml=l=>{const m=l.match(/^(\s*)([\w-]+):(.*)$/);if(m)return `${m[1]}<span class="ky">${esc(m[2])}</span>:${hlV(m[3])}`;const d=l.match(/^(\s*-\s)(.*)$/);return d?`${d[1]}<span class="s">${esc(d[2])}</span>`:esc(l)};
+const hlV=v=>esc(v).replace(/("[^"]*")|\b(\d+)\b/g,(m,s,n)=>s?`<span class="s">${s}</span>`:`<span class="n">${n}</span>`);
+const hlSh=l=>l.startsWith('$')?`<span class="pr">$</span>${esc(l.slice(1))}`:esc(l).replace('✔','<span class="ok">✔</span>').replace('→','<span class="an">→</span>');
+const hl={java:hlJava,yml:hlYml,sh:hlSh};
+const show=f=>{$('#code').innerHTML=files[f].split('\n').map((l,i)=>`<span class="l" style="animation-delay:${reduce?0:i*45}ms">${hl[f](l)||' '}</span>`).join('');
+  $$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.f===f))};
+$$('.tabs button').forEach(b=>b.addEventListener('click',()=>{show(b.dataset.f);clearInterval(ideT)}));
+show('java');let fi=0;const ideT=setInterval(()=>{if(document.hidden)return;fi=(fi+1)%3;show(['java','yml','sh'][fi])},9000);
 
-        <article class="work-card reveal">
-          <div class="work-card-top">
-            <span class="work-index">02</span>
-            <h3>Firefly — Notification Template Platform</h3>
-          </div>
-          <p class="work-problem"><strong>Problem:</strong> Every new customer notification (email, SMS, letter, push) required engineering time to hand-build templates, slowing releases for American Express's notification teams.</p>
-          <p class="work-approach"><strong>Approach:</strong> Built a self-service Spring Boot microservice letting non-engineers assemble and manage templates; pre-stored assembled HTML and injected only runtime values at render time instead of rebuilding from scratch, and automated template promotion via GitHub PR generation.</p>
-          <p class="work-impact"><strong>Impact:</strong> <span class="impact-badge">40% faster HTML generation</span>, reusable templates across four channels, less manual engineering intervention.</p>
-        </article>
+/* stats */
+const t0=performance.now(),tk=$('#tick'),rate=200e6/86400;
+setInterval(()=>{tk.textContent=Math.floor((performance.now()-t0)/1000*rate).toLocaleString('en-IN')},100);
+const countUp=el=>{const to=+el.dataset.to,suf=el.dataset.suf,st=performance.now();
+  const f=n=>{const p=Math.min(1,(n-st)/1400),e=1-Math.pow(1-p,3);el.textContent=Math.round(to*e)+suf;if(p<1)requestAnimationFrame(f)};reduce?el.textContent=to+suf:requestAnimationFrame(f)};
 
-        <article class="work-card reveal">
-          <div class="work-card-top">
-            <span class="work-index">03</span>
-            <h3>Communication Tracking &amp; Archival</h3>
-          </div>
-          <p class="work-problem"><strong>Problem:</strong> American Express needed end-to-end visibility and durable, compliant archival for every notification sent across distributed services, at very high volume.</p>
-          <p class="work-approach"><strong>Approach:</strong> Built microservices tracking validation → identification → enrichment → assembly → dispatch, using Kafka for asynchronous event processing and consistent state transitions, with encryption for PII and account numbers in transit and at rest.</p>
-          <p class="work-impact"><strong>Impact:</strong> <span class="impact-badge">200M+ documents archived daily</span> with high throughput and no compromise on data security.</p>
-        </article>
-      </div>
-    </div>
-  </section>
+/* reveal + counters */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-to]').forEach(countUp);io.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach(el=>io.observe(el));
 
-  <!-- SKILLS -->
-  <section id="skills" class="section section-alt">
-    <div class="section-inner">
-      <p class="section-kicker reveal">04 — Skills</p>
-      <h2 class="section-title reveal">Toolbox</h2>
+/* scroll progress + active nav */
+const prog=$('#prog'),secs=['impact','pipeline','work','skills','proof','contact'].map(id=>document.getElementById(id));
+addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  let cur='';secs.forEach(s=>{if(s.getBoundingClientRect().top<140)cur=s.id});$$('#nl a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur))},{passive:true});
 
-      <div class="skills-grid">
-        <div class="skill-group reveal">
-          <h3>Languages &amp; Core</h3>
-          <div class="tag-row">
-            <span class="tag">Java</span><span class="tag">OOP</span><span class="tag">Data Structures</span><span class="tag">Algorithms</span><span class="tag">Multithreading</span><span class="tag">Concurrency</span>
-          </div>
-        </div>
-        <div class="skill-group reveal">
-          <h3>Frameworks &amp; Data</h3>
-          <div class="tag-row">
-            <span class="tag">Spring Boot</span><span class="tag">Spring REST</span><span class="tag">WebFlux</span><span class="tag">Hibernate</span><span class="tag">JPA</span><span class="tag">PostgreSQL</span><span class="tag">MongoDB</span>
-          </div>
-        </div>
-        <div class="skill-group reveal">
-          <h3>Systems &amp; Messaging</h3>
-          <div class="tag-row">
-            <span class="tag">Kafka</span><span class="tag">Redis</span><span class="tag">Elasticsearch</span><span class="tag">Microservices</span><span class="tag">Event-Driven Architecture</span><span class="tag">Distributed Systems</span><span class="tag">System Design</span>
-          </div>
-        </div>
-        <div class="skill-group reveal">
-          <h3>Practice &amp; Tooling</h3>
-          <div class="tag-row">
-            <span class="tag">AI-assisted Development</span><span class="tag">GitHub API Automation</span><span class="tag">Unit Testing</span><span class="tag">CI-friendly design</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+/* spotlight */
+document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.spot');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')});
 
-  <!-- ACHIEVEMENTS -->
-  <section id="achievements" class="section">
-    <div class="section-inner">
-      <p class="section-kicker reveal">05 — Achievements &amp; Certifications</p>
-      <h2 class="section-title reveal">Proof of the fundamentals</h2>
+/* experience */
+const jobs=[
+ {co:"Lowe’s India",role:"Software Engineer",when:"Nov 2025 – Present",where:"Bengaluru",projects:[{name:"Merchandising Hub",items:[
+  ["Engineered Kafka-based ingestion pipelines that stream and index high-volume merchandising data into Elasticsearch for fast search and real-time analytics.",["Kafka","Elasticsearch","Event-driven","Distributed systems"]],
+  ["Designed and rolled out Redis caching from scratch for hot APIs; cache-first reads cut response time by 80% and took load off the database.",["Redis","Performance","System design","Spring Boot"]],
+  ["Integrated multiple backend REST APIs into existing services while keeping data flow smooth and backward compatible.",["REST","Spring Boot","Microservices"]],
+  ["Brought AI-assisted tooling into the workflow for API development, debugging and unit-test generation.",["AI-assisted dev"]]]}]},
+ {co:"Infosys Ltd.",role:"Specialist Programmer (SDE-1, Backend)",when:"Aug 2022 – Nov 2025",where:"Bengaluru",projects:[
+  {name:"Firefly",sub:"notification template platform · American Express",items:[
+   ["Designed and built the backend microservice from scratch for a self-service template management platform.",["Java","Spring Boot","Microservices","System design"]],
+   ["Made HTML generation 40% faster by pre-storing assembled templates and injecting runtime values at render time.",["Performance","Java"]],
+   ["Enabled content reuse across email, SMS, letters and push notifications.",["System design"]],
+   ["Automated template updates through the GitHub API, raising pull requests with no manual steps.",["REST","Java"]]]},
+  {name:"Communication tracking and archival",sub:"American Express",items:[
+   ["Built services tracking each notification’s lifecycle across distributed systems: validation, identification, enrichment, assembly, dispatch.",["Distributed systems","Microservices","Event-driven"]],
+   ["Scaled microservices to archive over 200 million documents a day at high throughput.",["Microservices","Performance","Distributed systems"]],
+   ["Added encryption and decryption for sensitive data such as PII and account numbers.",["Security"]],
+   ["Used Kafka for asynchronous event processing and consistent state transitions across services.",["Kafka","Event-driven"]]]}]}];
+$('#jobs').innerHTML=jobs.map(j=>`<article class="job spot rv"><div class="jh"><h3 class="co">${j.co}</h3><span class="when">${j.when}</span></div>
+ <div class="rl">${j.role} · ${j.where}</div>
+ ${j.projects.map(p=>`<div class="proj"><h4>${p.name}${p.sub?`<small>${p.sub}</small>`:''}</h4><ul>${p.items.map(([t,tags])=>`<li data-t="${tags.join('|')}">${t}<span class="tg">${tags.map(x=>`<em>${x}</em>`).join('')}</span></li>`).join('')}</ul></div>`).join('')}</article>`).join('');
+$$('#jobs .rv').forEach(el=>io.observe(el));
+const tags=["Java","Spring Boot","Kafka","Redis","Elasticsearch","Microservices","Event-driven","Distributed systems","System design","Performance","REST","Security","AI-assisted dev"];
+$('#flt').innerHTML=`<button class="chip" type="button" aria-pressed="true" data-k="">All</button>`+tags.map(t=>`<button class="chip" type="button" aria-pressed="false" data-k="${t}">${t}</button>`).join('');
+const filt=k=>{$$('#flt .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===k));
+  const jl=$('#jobs');jl.classList.toggle('dim',!!k);let n=0;
+  $$('#jobs li').forEach(li=>{const h=!!k&&li.dataset.t.split('|').includes(k);li.classList.toggle('hit',h);if(h)n++});
+  $('#fstat').textContent=k?`→ ${n} result${n===1?'':'s'} using ${k}`:''};
+$('#flt').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)filt(b.dataset.k)});
 
-      <div class="achieve-grid">
-        <a href="https://leetcode.com/" target="_blank" rel="noopener" class="achieve-card reveal">
-          <h3>300+ problems solved</h3>
-          <p>LeetCode — data structures &amp; algorithms</p>
-          <span class="achieve-link">View profile →</span>
-        </a>
-        <a href="https://www.geeksforgeeks.org/" target="_blank" rel="noopener" class="achieve-card reveal">
-          <h3>300+ problems solved</h3>
-          <p>GeeksforGeeks — data structures &amp; algorithms</p>
-          <span class="achieve-link">View profile →</span>
-        </a>
-        <div class="achieve-card reveal">
-          <h3>Hackathon Finalist</h3>
-          <p>Infosys Hackathon — built end-to-end backend APIs for a bidding web app.</p>
-        </div>
-      </div>
+/* skills */
+const sk=[["Languages and frameworks","{ }","var(--yel)",["Java","Spring Boot","Spring REST","WebFlux","Hibernate","JPA"]],
+ ["Data and messaging","⇄","var(--teal)",["Kafka","Elasticsearch","Redis","PostgreSQL","MongoDB"]],
+ ["Engineering","λ","var(--red)",["Microservices","Event-driven architecture","Distributed systems","System design","Multithreading","Concurrency","Data structures and algorithms","OOP","AI-assisted development"]]];
+const alias={"Event-driven architecture":"Event-driven","AI-assisted development":"AI-assisted dev"};
+$('#skg').innerHTML=sk.map(([h,ic,c,l],i)=>`<div class="skc spot rv" style="--c:${c};transition-delay:${i*.08}s"><h3><i>${ic}</i>${h}</h3><ul>${l.map(x=>{const k=alias[x]||x;return tags.includes(k)?`<li><button type="button" data-k="${k}">${x}</button></li>`:`<li><span>${x}</span></li>`}).join('')}</ul></div>`).join('');
+$$('#skg .rv').forEach(el=>io.observe(el));
+$('#skg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt(b.dataset.k);$('#work').scrollIntoView({behavior:reduce?'auto':'smooth'})});
 
-      <div class="cert-row reveal">
-        <span class="tag tag-cert">✓ Java</span>
-        <span class="tag tag-cert">✓ SQL</span>
-        <span class="tag tag-cert">✓ Problem Solving</span>
-        <span class="tag tag-cert">✓ Microservices Architecture</span>
-      </div>
+/* certs */
+const certs=[["Java","https://www.hackerrank.com/certificates/77894f3b1ad7"],["Problem Solving","https://www.hackerrank.com/certificates/77894f3b1ad7"],["SQL","https://www.hackerrank.com/certificates/00d41b2ab004"],["Microservices Architecture","https://drive.google.com/file/d/1HjgOzn-dNvSkxNbFQsfB3uSGK5rvT14G/view"]];
+$('#certs').innerHTML=certs.map(([n,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${n}<span>verify ↗</span></a></li>`).join('');
 
-      <div class="edu-card reveal">
-        <h3>Bachelor of Technology — Computer Science</h3>
-        <p>Technocrats Institute of Technology Excellence, Bhopal, India · 2018 – 2022</p>
-      </div>
-    </div>
-  </section>
+$$('.copy').forEach(b=>b.addEventListener('click',()=>copy(b.dataset.v)));
 
-  <!-- CONTACT -->
-  <section id="contact" class="section section-contact">
-    <div class="section-inner">
-      <p class="section-kicker reveal">06 — Contact</p>
-      <h2 class="section-title big reveal">Let's talk about your team.</h2>
-      <p class="section-desc reveal">
-        Actively interviewing for <strong>SDE-3</strong> and <strong>Senior Software Engineer</strong>
-        backend roles at product companies. If you're hiring, I'd love to hear about the problem
-        you're solving.
-      </p>
-      <div class="contact-links reveal">
-        <a href="mailto:gauravk.sde@gmail.com" class="contact-card" id="emailCard">
-          <span class="contact-icon">✉</span>
-          <span>
-            <strong>Email</strong>
-            <small>gauravk.sde@gmail.com</small>
-          </span>
-        </a>
-        <a href="https://www.linkedin.com/in/cgaurav1999/" target="_blank" rel="noopener" class="contact-card">
-          <span class="contact-icon">in</span>
-          <span>
-            <strong>LinkedIn</strong>
-            <small>/in/cgaurav1999</small>
-          </span>
-        </a>
-        <a href="https://github.com/CGaurav1999" target="_blank" rel="noopener" class="contact-card">
-          <span class="contact-icon">⌥</span>
-          <span>
-            <strong>GitHub</strong>
-            <small>@CGaurav1999</small>
-          </span>
-        </a>
-        <a href="assets/Gaurav_Kumar_Resume.pdf" download class="contact-card">
-          <span class="contact-icon">⬇</span>
-          <span>
-            <strong>Résumé</strong>
-            <small>Download PDF</small>
-          </span>
-        </a>
-      </div>
-    </div>
-  </section>
+/* pipeline */
+const svg=$('#pl'),fig=$('#fig'),NS='http://www.w3.org/2000/svg';
+const COL=['#6c7bff','#3fd0c9','#ffe066','#ff6b4a'];
+const P=[{n:"Merch services",s:"REST producers",sh:"Merch",sinks:[0,1]},{n:"Notification flow",s:"validate · enrich",sh:"Notify",sinks:[2,0]},{n:"Template engine",s:"email · SMS · push",sh:"Templates",sinks:[2,1]}];
+const S=[{n:"Elasticsearch",s:"search + analytics",sh:"Search",c:COL[1],k:0},{n:"Redis cache",s:"80% faster reads",sh:"Cache",c:COL[2],k:0},{n:"Archive",s:"200M+ docs / day",sh:"Archive",c:COL[3],k:0}];
+let G=null,evs=[],total=0,auto=!reduce;
+const layout=()=>{const W=fig.clientWidth,H=fig.clientHeight,v=W<760;
+  if(!v){const pw=Math.min(230,W*.2),sw=Math.min(250,W*.21),tx=pw+Math.max(50,W*.07),tw=W-pw-sw-2*Math.max(50,W*.07),ys=[.2,.5,.8].map(f=>H*f),bh=78;
+    return{v,W,H,prod:ys.map(y=>({x:0,y:y-bh/2,w:pw,h:bh,out:[pw,y]})),sink:ys.map(y=>({x:W-sw,y:y-bh/2,w:sw,h:bh,in:[W-sw,y]})),
+      topic:{x:tx,y:H*.06,w:tw,h:H*.88},lanes:ys.map(y=>({a:[tx+60,y],b:[tx+tw-16,y],r:{x:tx+56,y:y-21,w:tw-68,h:42}}))}}
+  const gap=10,bw=(W-2*gap)/3,bh=66,xs=[0,1,2].map(i=>i*(bw+gap)),th=H-2*bh-2*60,ty=bh+60;
+  return{v,W,H,prod:xs.map(x=>({x,y:0,w:bw,h:bh,out:[x+bw/2,bh]})),sink:xs.map(x=>({x,y:H-bh,w:bw,h:bh,in:[x+bw/2,H-bh]})),
+    topic:{x:0,y:ty,w:W,h:th},lanes:xs.map(x=>({a:[x+bw/2,ty+44],b:[x+bw/2,ty+th-14],r:{x:x+bw/2-20,y:ty+40,w:40,h:th-50}}))}};
+const box=(b,t,sub,c,i,kind)=>`<g class="node" tabindex="${kind==='p'?0:-1}" role="${kind==='p'?'button':'img'}" aria-label="${kind==='p'?'Publish event from '+t:t}" data-i="${i}" data-kind="${kind}">
+ <rect x="${b.x+3}" y="${b.y+6}" width="${b.w}" height="${b.h}" rx="14" fill="#040820" opacity=".7"/>
+ <rect class="b" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="14" fill="#111d47" stroke="${c}" stroke-width="2"/>
+ <rect x="${b.x}" y="${b.y+12}" width="5" height="${b.h-24}" rx="2.5" fill="${c}"/>
+ <text x="${b.x+(G.v?b.w/2:20)}" y="${b.y+(G.v?27:b.h/2-4)}" text-anchor="${G.v?'middle':'start'}" font-size="${G.v?14:17}" font-weight="700" fill="#eef1ff">${t}</text>
+ <text class="sub" x="${b.x+(G.v?b.w/2:20)}" y="${b.y+(G.v?48:b.h/2+17)}" text-anchor="${G.v?'middle':'start'}" font-size="${G.v?12:13}" fill="#9ba7d8">${sub}</text></g>`;
+const draw=()=>{G=layout();const{v,topic:T}=G;let h='';
+  const cv=(a,b)=>v?`M${a[0]} ${a[1]} C${a[0]} ${a[1]+30} ${b[0]} ${b[1]-30} ${b[0]} ${b[1]}`:`M${a[0]} ${a[1]} C${a[0]+40} ${a[1]} ${b[0]-40} ${b[1]} ${b[0]} ${b[1]}`;
+  G.prod.forEach((p,i)=>h+=`<path d="${cv(p.out,G.lanes[i].a)}" stroke="#6c7bff" stroke-opacity=".5" stroke-width="2" fill="none" stroke-dasharray="6 6" class="flowp"/>`);
+  G.sink.forEach((s,i)=>h+=`<path d="${cv(G.lanes[i].b,s.in)}" stroke="${S[i].c}" stroke-opacity=".55" stroke-width="2" fill="none" stroke-dasharray="6 6" class="flowp"/>`);
+  h+=`<rect x="${T.x+3}" y="${T.y+6}" width="${T.w}" height="${T.h}" rx="18" fill="#040820" opacity=".7"/><rect x="${T.x}" y="${T.y}" width="${T.w}" height="${T.h}" rx="18" fill="#0d1840" stroke="#33447f" stroke-width="2"/>
+  <text x="${T.x+18}" y="${T.y+28}" font-size="15" font-weight="800" fill="#eef1ff" style="font-family:Sora,system-ui,sans-serif">Kafka topic</text><text x="${T.x+T.w-18}" y="${T.y+28}" font-size="12.5" text-anchor="end" fill="#9ba7d8" style="font-family:'JetBrains Mono'">${v?'3 partitions':'events.v1 · 3 partitions'}</text>`;
+  G.lanes.forEach((l,i)=>{h+=`<rect x="${l.r.x}" y="${l.r.y}" width="${l.r.w}" height="${l.r.h}" rx="9" fill="#081131" stroke="#22305f"/>`;
+    h+=v?`<text x="${l.a[0]}" y="${l.r.y+l.r.h+12}" font-size="11" text-anchor="middle" fill="#9ba7d8" style="font-family:'JetBrains Mono'">P${i}</text>`:`<text x="${T.x+18}" y="${l.a[1]+5}" font-size="13" fill="#9ba7d8" style="font-family:'JetBrains Mono'">P${i}</text>`});
+  G.prod.forEach((p,i)=>h+=box(p,v?P[i].sh:P[i].n,v?'tap me':P[i].s,'#6c7bff',i,'p'));
+  G.sink.forEach((s,i)=>h+=box(s,v?S[i].sh:S[i].n,'0 events',S[i].c,i,'s'));
+  h+=`<g id="evg"></g>`;svg.setAttribute('viewBox',`-4 -4 ${G.W+8} ${G.H+8}`);svg.innerHTML=h;updS();};
+const updS=()=>$$('#pl .node[data-kind="s"] .sub').forEach((t,i)=>t.textContent=S[i].k.toLocaleString('en-IN')+' events');
+const fire=pi=>{if(!G)return;const lane=Math.floor(Math.random()*3),sk=P[pi].sinks[Math.random()<.7?0:1],c=COL[(pi+lane)%4];
+  const el=document.createElementNS(NS,'circle');el.setAttribute('r',G.v?6:7);el.setAttribute('fill',c);el.style.filter=`drop-shadow(0 0 6px ${c})`;
+  $('#evg').appendChild(el);evs.push({el,pi,lane,sk,t:0,sp:.45+Math.random()*.25});};
+const pt=(e)=>{const p=G.prod[e.pi].out,L=G.lanes[e.lane],s=G.sink[e.sk].in,pts=[p,L.a,L.b,s];
+  const segs=[];let tot=0;for(let i=0;i<3;i++){const d=Math.hypot(pts[i+1][0]-pts[i][0],pts[i+1][1]-pts[i][1]);segs.push(d);tot+=d}
+  let d=e.t*tot;for(let i=0;i<3;i++){if(d<=segs[i]){const f=d/segs[i];return[pts[i][0]+(pts[i+1][0]-pts[i][0])*f,pts[i][1]+(pts[i+1][1]-pts[i][1])*f]}d-=segs[i]}return s};
+let last=performance.now(),acc=0;
+const loop=n=>{const dt=Math.min(.05,(n-last)/1000);last=n;
+  if(auto&&!document.hidden){acc+=dt;if(acc>.55){acc=0;fire(Math.floor(Math.random()*3))}}
+  evs=evs.filter(e=>{e.t+=dt*e.sp*(G.v?.8:.55);if(e.t>=1){e.el.remove();S[e.sk].k++;total++;$('#evc').textContent=total.toLocaleString('en-IN');updS();
+      const r=svg.querySelector(`.node[data-kind="s"][data-i="${e.sk}"] rect.b`);if(r){r.setAttribute('fill','#1b2a66');setTimeout(()=>r.setAttribute('fill','#111d47'),180)}return false}
+    const[x,y]=pt(e);e.el.setAttribute('cx',x);e.el.setAttribute('cy',y);return true});
+  requestAnimationFrame(loop)};
+const ro=new ResizeObserver(()=>{evs.forEach(e=>e.el.remove());evs=[];draw()});ro.observe(fig);
+requestAnimationFrame(loop);
+svg.addEventListener('click',e=>{const g=e.target.closest('.node[data-kind="p"]');if(g)for(let i=0;i<3;i++)setTimeout(()=>fire(+g.dataset.i),i*120)});
+svg.addEventListener('keydown',e=>{const g=e.target.closest('.node[data-kind="p"]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();fire(+g.dataset.i)}});
+$('#burst').addEventListener('click',()=>{for(let i=0;i<25;i++)setTimeout(()=>fire(i%3),i*70)});
+const ab=$('#auto');const setAuto=v=>{auto=v;ab.textContent=v?'Pause stream':'Resume stream';ab.setAttribute('aria-pressed',v)};setAuto(auto);
+ab.addEventListener('click',()=>setAuto(!auto));
 
-  <footer class="footer">
-    <p>Designed &amp; built by Gaurav Kumar · 2026</p>
-  </footer>
-
-</main>
-
-<script src="script.js"></script>
+/* command palette */
+const go=id=>()=>document.getElementById(id).scrollIntoView({behavior:reduce?'auto':'smooth'});
+const open=u=>()=>{const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.click()};
+const cmds=[["Copy email address","gauravk.sde@gmail.com",()=>copy('gauravk.sde@gmail.com')],["Open LinkedIn","linkedin",open('https://www.linkedin.com/in/cgaurav1999/')],["Open GitHub","github",open('https://github.com/CGaurav1999')],["Open LeetCode","leetcode",open('https://leetcode.com/u/Gaurav_8804/')],
+ ["Go to impact","#impact",go('impact')],["Play with the Kafka pipeline","#pipeline",go('pipeline')],["Go to experience","#work",go('work')],["Go to skills","#skills",go('skills')],["Go to credentials","#proof",go('proof')],["Go to contact","#contact",go('contact')],
+ ...tags.map(t=>["Show experience with "+t,"filter",()=>{filt(t);go('work')()}])];
+const pal=$('#pal'),pin=$('#pin'),pl=$('#plist');let sel=0,cur=cmds;
+const rend=()=>{const q=pin.value.toLowerCase().trim();cur=cmds.filter(c=>(c[0]+' '+c[1]).toLowerCase().includes(q));sel=Math.min(sel,Math.max(0,cur.length-1));
+  pl.innerHTML=cur.length?cur.map((c,i)=>`<li role="option" data-i="${i}" aria-selected="${i===sel}">${esc(c[0])}<span>${esc(c[1])}</span></li>`).join(''):'<div class="empty">No matching actions</div>';
+  const s=pl.querySelector('[aria-selected=true]');if(s)s.scrollIntoView({block:'nearest'})};
+const openP=()=>{pal.classList.add('open');pin.value='';sel=0;rend();setTimeout(()=>pin.focus(),10)};const closeP=()=>{pal.classList.remove('open');$('#openK').focus()};
+const run=i=>{const c=cur[i];if(c){pal.classList.remove('open');c[2]()}};
+$('#openK').addEventListener('click',openP);
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();pal.classList.contains('open')?closeP():openP()}
+  else if(pal.classList.contains('open')){if(e.key==='Escape')closeP();else if(e.key==='ArrowDown'){e.preventDefault();sel=Math.min(cur.length-1,sel+1);rend()}else if(e.key==='ArrowUp'){e.preventDefault();sel=Math.max(0,sel-1);rend()}else if(e.key==='Enter'){e.preventDefault();run(sel)}}});
+pin.addEventListener('input',()=>{sel=0;rend()});
+pl.addEventListener('click',e=>{const li=e.target.closest('li');if(li)run(+li.dataset.i)});
+pal.addEventListener('click',e=>{if(e.target===pal)closeP()});
+if(/Mac|iPhone|iPad/.test(navigator.platform))$('#openK kbd').textContent='⌘ K';
+}
+</script>
 </body>
 </html>
